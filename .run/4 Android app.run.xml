@@ -1,0 +1,9 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="4 Android app" type="ShConfigurationType">
+    <option name="SCRIPT_TEXT" value="cd &quot;$PROJECT_DIR$&quot; &amp;&amp; cd frontend &amp;&amp; npm run android" />
+    <option name="EXECUTE_SCRIPT_FILE" value="false" />
+    <option name="EXECUTE_IN_TERMINAL" value="true" />
+    <option name="INTERPRETER_PATH" value="/bin/sh" />
+    <method v="2" />
+  </configuration>
+</component>

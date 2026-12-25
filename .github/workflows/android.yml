@@ -1,0 +1,28 @@
+# Builds an installable Android app. Actions tab > Android app > Run workflow, then download cropscan-apk.
+# First add your Render address: Settings > Secrets and variables > Actions > Variables > VITE_API_URL
+name: Android app
+on: workflow_dispatch
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: Build the website
+        working-directory: frontend
+        env:
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
+        run: |
+          test -n "$VITE_API_URL" || { echo "Add the VITE_API_URL variable first"; exit 1; }
+          npm ci
+          npm run build && npx cap sync android
+      - name: Build the APK
+        working-directory: frontend/android
+        run: chmod +x gradlew && ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cropscan-apk
+          path: frontend/android/app/build/outputs/apk/debug/app-debug.apk

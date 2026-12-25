@@ -1,0 +1,16 @@
+# Checks that the iPhone app compiles. To install on a real iPhone use Xcode (docs/MOBILE_APP.md), because Apple requires your own signing.
+name: iPhone app check
+on: workflow_dispatch
+jobs:
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - working-directory: frontend
+        env:
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
+        run: npm ci && npm run build && npx cap sync ios
+      - working-directory: frontend/ios/App
+        run: xcodebuild -project App.xcodeproj -scheme App -sdk iphonesimulator -configuration Debug CODE_SIGNING_ALLOWED=NO build

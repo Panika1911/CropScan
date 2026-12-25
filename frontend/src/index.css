@@ -1,0 +1,44 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/hanken-grotesk';
+
+@theme {
+  --font-sans: 'Hanken Grotesk Variable', 'Noto Sans Devanagari', 'Noto Sans Kannada', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Noto Sans Devanagari', 'Noto Sans Kannada', system-ui, sans-serif;
+  --color-field: #0b3b2e;
+  --color-field-2: #14513f;
+  --color-leaf: #2f7d4f;
+  --color-sprout: #cfe6cf;
+  --color-paper: #f1f6ef;
+  --color-line: #cddaca;
+  --color-ink: #12261e;
+  --color-soft: #4d6257;
+  --color-sun: #f2b632;
+  --color-amber: #9a5b00;
+  --color-rust: #b3382c;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-paper font-sans text-ink antialiased; font-size: 1.0625rem; line-height: 1.55; }
+  h1, h2, h3 { @apply font-display font-bold; letter-spacing: -0.012em; line-height: 1.14; text-wrap: balance; }
+  :lang(hi) :is(h1, h2, h3), :lang(kn) :is(h1, h2, h3) { letter-spacing: 0; line-height: 1.35; }
+  button, select, summary, label[for] { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-sun); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+}
+
+@layer components {
+  .safe-top { padding-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px)); }
+  .safe-bottom { padding-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)); }
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-55; }
+  .btn-main { @apply bg-sun text-field hover:bg-[#ffc94d]; }
+  .btn-dark { @apply bg-field text-white hover:bg-field-2; }
+  .btn-line { @apply border border-field/35 bg-white text-field hover:border-field; }
+  .btn-bad { @apply border border-rust/50 bg-white text-rust hover:bg-rust hover:text-white; }
+  .input { @apply min-h-12 w-full rounded-lg border border-field/35 bg-white px-3 text-ink; }
+  .wrap { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+  .panel { @apply border-t-2 border-field pt-4; }
+}
+@keyframes sweep { from { top: 0 } to { top: 100% } }
+@keyframes wipe { from { clip-path: inset(0 0 100% 0) } to { clip-path: inset(0) } }
